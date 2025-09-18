@@ -252,4 +252,4 @@ export const createAppTheme = (primaryColor: string = '#1B365D', fontFamily: str
   return createTheme(themeOptions);
 };
 
-export default createAppTheme(); 
+export default createAppTheme('#4A148C'); 
