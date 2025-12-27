@@ -26,7 +26,7 @@ const CriminalDefense: React.FC = () => {
       description: 'For serious felony allegations, we provide experienced and thorough representation at every stage from investigation through trial. We conduct comprehensive case analysis, develop strong defense strategies, work with expert witnesses when necessary, and protect your constitutional rights throughout the process.'
     },
     {
-      title: 'Record expungements',
+      title: 'Clean Slate: Expungement and Record Sealing',
       description: 'We help eligible clients clean up their criminal records through expungement or record sealing. North Carolina\'s expungement laws have expanded in recent years, making more people eligible to have past mistakes removed from their records. We can determine your eligibility and guide you through the entire process.'
     },
     {

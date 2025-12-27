@@ -7,6 +7,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import PracticeAreas from './pages/PracticeAreas';
 import Contact from './pages/Contact';
+import Attorney1 from './pages/attorneys/attorney1';
 import Lawrence from './pages/attorneys/Lawrence';
 import Kaitlyn from './pages/attorneys/Kaitlyn';
 import Charlotte from './pages/attorneys/Charlotte';
@@ -62,8 +63,9 @@ function App() {
             <Route path="/practice-areas/business-law" element={<BusinessLaw />} />
             <Route path="/practice-areas/estate-planning" element={<EstatePlanning />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/attorneys/attorney1" element={<Lawrence />} />
+            <Route path="/attorneys/attorney1" element={<Attorney1 />} />
             <Route path="/attorneys/attorney2" element={<Kaitlyn />} />
+            <Route path="/attorneys/lawrence" element={<Lawrence />} />
             <Route path="/attorneys/attorney3" element={<Charlotte />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/disclaimer" element={<Disclaimer />} />

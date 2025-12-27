@@ -7,6 +7,8 @@ import SmsIcon from '@mui/icons-material/Sms';
 import EmailIcon from '@mui/icons-material/Email';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import FaxIcon from '@mui/icons-material/Fax';
+import siteContent from '../data/siteContent';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -82,13 +84,13 @@ const Contact: React.FC = () => {
                 While this website provides general information, it does not constitute legal advice. The best way to get guidance on your specific legal issue is to contact a lawyer. To schedule a meeting with an attorney, please call the firm or complete the intake form.
               </Typography>
 
-              <Box sx={{ mt: 3 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
+              <Box sx={{ mt: 2 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
                   <PhoneIcon sx={{ mr: 2, color: 'white' }} />
                   <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                     <Typography sx={{ color: 'white', fontWeight: '500' }}>
-                      <a href="tel:5055034455" style={{ textDecoration: 'none', color: 'inherit' }}>
-                        (505) 503-4455
+                      <a href={`tel:${siteContent.contact.phones[0]}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        {siteContent.contact.phones[0]}
                       </a>
                     </Typography>
                     <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
@@ -96,12 +98,12 @@ const Contact: React.FC = () => {
                     </Typography>
                   </Box>
                 </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
                   <SmsIcon sx={{ mr: 2, color: 'white' }} />
                   <Box sx={{ display: 'flex', flexDirection: 'column' }}>
                     <Typography sx={{ color: 'white', fontWeight: '500' }}>
-                      <a href="sms:0000000000" style={{ textDecoration: 'none', color: 'inherit' }}>
-                        (000) 000-0000
+                      <a href={`sms:${siteContent.contact.messaging}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        {siteContent.contact.messaging}
                       </a>
                     </Typography>
                     <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
@@ -109,69 +111,82 @@ const Contact: React.FC = () => {
                     </Typography>
                   </Box>
                 </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
-                  <PhoneIcon sx={{ mr: 2, color: 'white' }} />
-                  <Typography sx={{ color: 'white', fontWeight: '500' }}>
-                    Fax: (000) 000-0000
-                  </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 1.5 }}>
+                  <FaxIcon sx={{ mr: 2, color: 'white' }} />
+                  <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                    <Typography sx={{ color: 'white', fontWeight: '500' }}>
+                      {siteContent.contact.fax}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: 'white', opacity: 0.8 }}>
+                      Fax
+                    </Typography>
+                  </Box>
                 </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
-                  <EmailIcon sx={{ mr: 2, color: 'white' }} />
-                  <Typography sx={{ color: 'white', fontWeight: '500' }}>
-                    <a href="mailto:info@lawfirm.com" style={{ textDecoration: 'none', color: 'inherit' }}>
-                      info@lawfirm.com
-                    </a>
-                  </Typography>
+                <Box sx={{ display: 'flex', alignItems: 'flex-start', mb: 1.5 }}>
+                  <EmailIcon sx={{ mr: 2, color: 'white', mt: 0.5 }} />
+                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.6 }}>
+                    <Typography variant="body2" sx={{ color: 'white', opacity: 0.9, mb: 0.3 }}>
+                      Email us:
+                    </Typography>
+                    {siteContent.contact.emails.map((email, index) => (
+                      <Box key={index} sx={{ display: 'flex', flexDirection: 'column' }}>
+                        <Typography sx={{ 
+                          color: 'white', 
+                          fontWeight: '500',
+                          fontSize: '0.95rem',
+                          lineHeight: 1.3
+                        }}>
+                          <a 
+                            href={`mailto:${email}`} 
+                            style={{ 
+                              textDecoration: 'none', 
+                              color: 'inherit',
+                              transition: 'opacity 0.2s ease'
+                            }}
+                            onMouseEnter={(e) => (e.target as HTMLAnchorElement).style.opacity = '0.8'}
+                            onMouseLeave={(e) => (e.target as HTMLAnchorElement).style.opacity = '1'}
+                          >
+                            {email}
+                          </a>
+                        </Typography>
+                        {index === 0 && (
+                          <Typography variant="caption" sx={{ color: 'white', opacity: 0.7, fontSize: '0.75rem' }}>
+                            Primary contact
+                          </Typography>
+                        )}
+                        {index === 1 && (
+                          <Typography variant="caption" sx={{ color: 'white', opacity: 0.7, fontSize: '0.75rem' }}>
+                            Alternative contact
+                          </Typography>
+                        )}
+                      </Box>
+                    ))}
+                  </Box>
                 </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                   <LocationOnIcon sx={{ mr: 2, color: 'white' }} />
                   <Typography sx={{ color: 'white', fontWeight: '500' }}>
                     <Link
-                      href="#"
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${siteContent.contact.address.street}, ${siteContent.contact.address.city}, ${siteContent.contact.address.state} ${siteContent.contact.address.zip}`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       sx={{ textDecoration: 'none', color: 'inherit', '&:hover': { textDecoration: 'underline' } }}
                     >
-                      123 Main Street<br />
-                      Your City, ST 12345
-                    </Link>
-                  </Typography>
-                </Box>
-                <Box sx={{ display: 'flex', alignItems: 'center', mb: 2.5 }}>
-                  <FacebookIcon sx={{ mr: 2, color: 'white' }} />
-                  <Typography sx={{ color: 'white', fontWeight: '500' }}>
-                    <Link
-                      href="#"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      sx={{ textDecoration: 'none', color: 'inherit', '&:hover': { textDecoration: 'underline' } }}
-                    >
-                      Follow us on Facebook
+                      {siteContent.contact.address.street}<br />
+                      {siteContent.contact.address.suite && `${siteContent.contact.address.suite}<br />`}
+                      {siteContent.contact.address.city}, {siteContent.contact.address.state} {siteContent.contact.address.zip}
                     </Link>
                   </Typography>
                 </Box>
               </Box>
 
-              <Box sx={{ mt: 3, mb: 3 }}>
-                <iframe
-                  src=""
-                  width="100%"
-                  height="200"
-                  style={{ border: 0, borderRadius: '4px' }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Law Firm Location"
-                />
-              </Box>
-
-              <Box sx={{ mt: 'auto' }}>
+              <Box sx={{ mt: 2 }}>
                 <Typography variant="h6" gutterBottom sx={{ color: 'white', fontWeight: '500' }}>
                   Office Hours
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'white', fontWeight: '400' }}>
-                  Monday - Friday: 9:00 AM - 5:00 PM<br />
-                  Saturday - Sunday: Closed
+                  {siteContent.contact.hours.weekday}<br />
+                  {siteContent.contact.hours.weekend}
                 </Typography>
               </Box>
             </Grid>
@@ -239,9 +254,7 @@ const Contact: React.FC = () => {
                         value={formData.message}
                         onChange={handleChange}
                       />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                      <Typography variant="body2" color="text.secondary" sx={{ mt: 2, mb: 2 }}>
                         By submitting this form, you acknowledge that you have read and agree to our{' '}
                         <Link component={RouterLink} to="/disclaimer" color="primary">
                           Disclaimer
@@ -251,13 +264,21 @@ const Contact: React.FC = () => {
                           Privacy Policy
                         </Link>.
                       </Typography>
+                    </Grid>
+                    <Grid item xs={12} sx={{ textAlign: 'center' }}>
                       <Button
                         type="submit"
                         variant="contained"
                         size="large"
-                        sx={{ mt: 2 }}
+                        sx={{ 
+                          mt: 2, 
+                          px: 6, 
+                          py: 1.5, 
+                          fontSize: '1.1rem',
+                          fontWeight: 600
+                        }}
                       >
-                        Send Message
+                        Schedule Free Phone Consultation
                       </Button>
                     </Grid>
                   </Grid>

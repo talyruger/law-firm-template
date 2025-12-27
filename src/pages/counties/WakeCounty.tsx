@@ -80,6 +80,14 @@ const WakeCounty: React.FC = () => {
                 <Typography variant="body1" sx={{ mb: 3, lineHeight: 1.8 }}>
                   We offer comprehensive legal services across multiple practice areas, including family law, criminal defense, business law, estate planning, and more. Our goal is to provide personalized legal solutions that address the specific needs of Wake County individuals and businesses.
                 </Typography>
+
+                <Typography variant="h5" sx={{ mb: 2, color: theme.palette.primary.main }}>
+                  Our Commitment to You
+                </Typography>
+                
+                <Typography variant="body1" sx={{ mb: 3, lineHeight: 1.8 }}>
+                  At Cotten Law Firm, we can provide the one-on-one legal representation you need. Our Wake County traffic ticket lawyer will be your ally throughout your case. When you hire us, you will work directly with attorney Jeremy Cotten, a compassionate advocate who cares about his clients. We will ensure that you understand what's entailed and that your side of the story is heard. Meticulously preparing for your case, we are ready to do everything possible to pursue a just result on your behalf.
+                </Typography>
               </Paper>
             </Grid>
 

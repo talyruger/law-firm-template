@@ -38,14 +38,14 @@ const About: React.FC = () => {
       <Container maxWidth="lg" sx={{ py: 6 }}>
         {/* Introduction */}
         <Paper sx={{ p: 4, mb: 6 }}>
-          <Typography variant="h4" gutterBottom>
-            About Our Law Firm
+          <Typography variant="h3" gutterBottom sx={{ color: 'primary.main', fontWeight: 700 }}>
+            Fighting For YOU
+          </Typography>
+          <Typography variant="h5" gutterBottom sx={{ color: 'text.secondary', fontStyle: 'italic' }}>
+            Experienced trial attorney specializing in criminal and domestic litigation.
           </Typography>
           <Typography paragraph color="text.secondary">
-            Our firm was founded in 20XX by experienced attorneys dedicated to providing high-quality legal services.
-          </Typography>
-          <Typography paragraph color="text.secondary">
-            The attorneys at our firm help people work through some of life's biggest challenges. We can help you with various legal matters including family law, civil law, and criminal law. Whatever your needs, we will do our best to accomplish your specific goals and move toward a brighter future.
+            As experienced trial attorneys, we help people work through some of life's biggest challenges. We can assist you with various legal matters including family law, civil law, and criminal law. Whatever your needs, we will do our best to accomplish your specific goals and help you move toward a brighter future.
           </Typography>
         </Paper>
 

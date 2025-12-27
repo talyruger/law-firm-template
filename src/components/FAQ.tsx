@@ -49,7 +49,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: "How do I schedule a consultation?",
-    answer: "Scheduling a consultation is easy and convenient. You can reach us by phone at (919) 496-1201 for calls or (919) 229-9265 for texting during our business hours (Monday-Friday, 9 AM - 5 PM), or you can fill out the contact form on our website. We offer both in-person and virtual consultations to accommodate your schedule. During your initial consultation, we'll discuss your legal matter in detail, explain your options, and provide a clear understanding of how we can help. There's no obligation, and all consultations are confidential.",
+    answer: "Scheduling a consultation is easy and convenient. You can reach us by phone at 919-496-6562 for calls or 919-727-9018 for texting during our business hours (Monday to Thursday), or you can fill out the contact form on our website. We offer both in-person and virtual consultations to accommodate your schedule. During your initial consultation, we'll discuss your legal matter in detail, explain your options, and provide a clear understanding of how we can help. There's no obligation, and all consultations are confidential.",
     category: "General"
   },
   {
@@ -59,7 +59,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: "How are legal fees structured?",
-    answer: "Our fee structure is transparent and tailored to the type of legal service you need. We offer several payment arrangements: hourly rates for ongoing legal work, flat fees for specific services (like estate planning or uncontested divorces), and contingency fees for personal injury cases (where we only get paid if we win your case). During your initial consultation, we'll provide a clear explanation of our fees and payment options. We also offer payment plans for certain services to make legal representation more accessible. All fee agreements are put in writing before we begin work on your case.",
+    answer: "Our fee structure is transparent and tailored to the type of legal service you need. We offer several payment arrangements: hourly rates for ongoing legal work, flat fees for specific services (like estate planning or uncontested divorces), and contingency fees for personal injury cases (where we only get paid if we win your case). For in-person consultations, we charge $300. During your initial consultation, we'll provide a clear explanation of our fees and payment options. We also offer payment plans for certain services to make legal representation more accessible (half pay upfront and items to reason on). All fee agreements are put in writing before we begin work on your case.",
     category: "General"
   },
   {

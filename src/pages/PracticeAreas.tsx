@@ -118,41 +118,41 @@ const PracticeAreas: React.FC = () => {
               >
                 <Paper sx={{ 
                   p: 4, 
-                  height: '100%',
-                  position: 'relative',
-                  overflow: 'hidden',
-                  '&::before': {
-                    content: '""',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    backgroundImage: `url(${area.image})`,
-                    backgroundSize: 'cover',
-                    backgroundPosition: 'center',
-                    opacity: 0.1,
-                    zIndex: 0,
-                  },
-                }}>
-                  <Box sx={{ position: 'relative', zIndex: 1 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
-                      {area.icon}
-                      <Typography variant="h5" sx={{ ml: 2 }}>
-                        {area.title}
+                    height: '100%',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    '&::before': {
+                      content: '""',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      backgroundImage: `url(${area.image})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                      opacity: 0.1,
+                      zIndex: 0,
+                    },
+                  }}>
+                    <Box sx={{ position: 'relative', zIndex: 1 }}>
+                      <Box sx={{ display: 'flex', alignItems: 'center', mb: 3 }}>
+                        {area.icon}
+                        <Typography variant="h5" sx={{ ml: 2 }}>
+                          {area.title}
+                        </Typography>
+                      </Box>
+                      <Typography paragraph color="text.secondary">
+                        {area.description}
                       </Typography>
+                      <Box component="ul" sx={{ pl: 4 }}>
+                        {area.services.map((service) => (
+                          <Box component="li" key={service} sx={{ mb: 1 }}>
+                            <Typography color="text.secondary">{service}</Typography>
+                          </Box>
+                        ))}
+                      </Box>
                     </Box>
-                    <Typography paragraph color="text.secondary">
-                      {area.description}
-                    </Typography>
-                    <Box component="ul" sx={{ pl: 4 }}>
-                      {area.services.map((service) => (
-                        <Box component="li" key={service} sx={{ mb: 1 }}>
-                          <Typography color="text.secondary">{service}</Typography>
-                        </Box>
-                      ))}
-                    </Box>
-                  </Box>
                 </Paper>
               </Link>
             </Grid>
