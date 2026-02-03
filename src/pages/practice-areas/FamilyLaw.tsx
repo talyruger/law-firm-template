@@ -1,13 +1,16 @@
-import React from 'react';
-import { Box, Typography, Container, Paper, List, ListItem, ListItemText, Button } from '@mui/material';
+import React, { useState } from 'react';
+import { Box, Typography, Container, Paper, List, ListItem, ListItemText, Button, Accordion, AccordionSummary, AccordionDetails } from '@mui/material';
 import { Helmet } from 'react-helmet-async';
 import { Link as RouterLink } from 'react-router-dom';
 import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import PhoneIcon from '@mui/icons-material/Phone';
 import EmailIcon from '@mui/icons-material/Email';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
 const FamilyLaw: React.FC = () => {
+  const [expandedService, setExpandedService] = useState<string | false>(false);
+  
   const services = [
     {
       title: 'Child custody and visitation',
@@ -42,6 +45,10 @@ const FamilyLaw: React.FC = () => {
       description: 'We\'ll advocate for fair spousal support arrangements, whether you\'re seeking support or being asked to pay. Our team understands the factors courts consider in determining duration and amount of support, including length of marriage, income disparity, and contributions to the marriage.'
     }
   ];
+
+  const handleAccordionChange = (serviceTitle: string) => (event: React.SyntheticEvent, isExpanded: boolean) => {
+    setExpandedService(isExpanded ? serviceTitle : false);
+  };
 
   return (
     <>
@@ -94,24 +101,64 @@ const FamilyLaw: React.FC = () => {
               A divorce, custody dispute or another family issue will touch on many parts of your life. The result of your case could change how much time you spend with your children, your finances and other parts of your life. We will help you work through every part of your divorce and family law matters.
             </Typography>
 
-            <List>
+            {/* Mobile Accordion Dropdowns - Only visible on mobile */}
+            <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 4 }}>
               {services.map((service) => (
-                <ListItem key={service.title} sx={{ display: 'block', mb: 2 }}>
-                  <ListItemText
-                    primary={
-                      <Typography variant="h6" color="secondary">
-                        {service.title}
-                      </Typography>
-                    }
-                    secondary={
-                      <Typography variant="body1" color="text.secondary">
-                        {service.description}
-                      </Typography>
-                    }
-                  />
-                </ListItem>
+                <Accordion 
+                  key={service.title}
+                  expanded={expandedService === service.title}
+                  onChange={handleAccordionChange(service.title)}
+                  sx={{ 
+                    mb: 1,
+                    '&::before': { display: 'none' },
+                    boxShadow: 'none',
+                    border: '1px solid rgba(0, 0, 0, 0.12)',
+                    '&:first-of-type': { borderTopLeftRadius: 8, borderTopRightRadius: 8 },
+                    '&:last-of-type': { borderBottomLeftRadius: 8, borderBottomRightRadius: 8 },
+                  }}
+                >
+                  <AccordionSummary
+                    expandIcon={<ExpandMoreIcon />}
+                    sx={{
+                      backgroundColor: 'background.paper',
+                      '&.Mui-expanded': {
+                        minHeight: 48,
+                        backgroundColor: 'background.paper',
+                      },
+                      '& .MuiAccordionSummary-content': {
+                        margin: '12px 0',
+                        '&.Mui-expanded': {
+                          margin: '12px 0',
+                        },
+                      },
+                    }}
+                  >
+                    <Typography variant="h6" color="secondary" sx={{ fontWeight: 500 }}>
+                      {service.title}
+                    </Typography>
+                  </AccordionSummary>
+                  <AccordionDetails sx={{ backgroundColor: 'background.default', pt: 0 }}>
+                    <Typography variant="body1" color="text.secondary">
+                      {service.description}
+                    </Typography>
+                  </AccordionDetails>
+                </Accordion>
               ))}
-            </List>
+            </Box>
+
+            {/* Desktop Services List - All information visible, no clicking required */}
+            <Box sx={{ display: { xs: 'none', md: 'block' }, mb: 4 }}>
+              {services.map((service, index) => (
+                <Box key={service.title} sx={{ mb: 3, pb: 3, borderBottom: index < services.length - 1 ? 1 : 0, borderColor: 'divider' }}>
+                  <Typography variant="h6" color="secondary" sx={{ fontWeight: 500, mb: 1 }}>
+                    {service.title}
+                  </Typography>
+                  <Typography variant="body1" color="text.secondary">
+                    {service.description}
+                  </Typography>
+                </Box>
+              ))}
+            </Box>
 
             <Typography paragraph>
               We can also take on post-judgment modification matters such as modifying your custody or support agreements. Whatever your situation, we understand that family law issues can be very stressful. As your law firm, we will help you carry some of your burden while guiding you toward a brighter future.

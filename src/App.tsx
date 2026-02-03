@@ -1,20 +1,28 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { ThemeProvider, CssBaseline, Box } from '@mui/material';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import ThemeSelector from './components/ThemeSelector';
-import FontSelector from './components/FontSelector';
 import Home from './pages/Home';
 import About from './pages/About';
 import PracticeAreas from './pages/PracticeAreas';
 import Contact from './pages/Contact';
+import Attorney1 from './pages/attorneys/attorney1';
 import Lawrence from './pages/attorneys/Lawrence';
 import Kaitlyn from './pages/attorneys/Kaitlyn';
 import Charlotte from './pages/attorneys/Charlotte';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import Disclaimer from './pages/Disclaimer';
 import FAQ from './pages/FAQ';
+import WakeCounty from './pages/counties/WakeCounty';
+import HalifaxCounty from './pages/counties/HalifaxCounty';
+import GranvilleCounty from './pages/counties/GranvilleCounty';
+import VanceCounty from './pages/counties/VanceCounty';
+import WarrenCounty from './pages/counties/WarrenCounty';
+import DurhamCounty from './pages/counties/DurhamCounty';
+import PersonCounty from './pages/counties/PersonCounty';
+import NewHanoverCounty from './pages/counties/NewHanoverCounty';
+import FranklinCounty from './pages/counties/FranklinCounty';
 import CriminalDefense from './pages/practice-areas/CriminalDefense';
 import FamilyLaw from './pages/practice-areas/FamilyLaw';
 import BusinessLaw from './pages/practice-areas/BusinessLaw';
@@ -23,27 +31,9 @@ import { createAppTheme } from './theme/theme';
 import { useScrollToElement } from './hooks/useScrollToElement';
 
 function App() {
-  // Get the saved color and font from localStorage or use defaults
-  const [primaryColor, setPrimaryColor] = useState(() => {
-    return localStorage.getItem('primaryColor') || '#1B365D';
-  });
-
-  const [fontFamily, setFontFamily] = useState(() => {
-    return localStorage.getItem('fontFamily') || '"Roboto", "Helvetica", "Arial", sans-serif';
-  });
-
-  const theme = createAppTheme(primaryColor, fontFamily);
+  // Set default theme to deep purple and font to Roboto
+  const theme = createAppTheme('#4A148C', '"Roboto", "Helvetica", "Arial", sans-serif');
   const mainRef = useScrollToElement();
-
-  const handleThemeChange = (color: string) => {
-    setPrimaryColor(color);
-    localStorage.setItem('primaryColor', color);
-  };
-
-  const handleFontChange = (font: string) => {
-    setFontFamily(font);
-    localStorage.setItem('fontFamily', font);
-  };
 
   return (
     <ThemeProvider theme={theme}>
@@ -73,36 +63,28 @@ function App() {
             <Route path="/practice-areas/business-law" element={<BusinessLaw />} />
             <Route path="/practice-areas/estate-planning" element={<EstatePlanning />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/attorneys/attorney1" element={<Lawrence />} />
+            <Route path="/attorneys/attorney1" element={<Attorney1 />} />
             <Route path="/attorneys/attorney2" element={<Kaitlyn />} />
+            <Route path="/attorneys/lawrence" element={<Lawrence />} />
             <Route path="/attorneys/attorney3" element={<Charlotte />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
             <Route path="/faq" element={<FAQ />} />
+            <Route path="/counties/wake-county" element={<WakeCounty />} />
+            <Route path="/counties/halifax-county" element={<HalifaxCounty />} />
+            <Route path="/counties/granville-county" element={<GranvilleCounty />} />
+            <Route path="/counties/vance-county" element={<VanceCounty />} />
+            <Route path="/counties/warren-county" element={<WarrenCounty />} />
+            <Route path="/counties/durham-county" element={<DurhamCounty />} />
+            <Route path="/counties/person-county" element={<PersonCounty />} />
+            <Route path="/counties/new-hanover-county" element={<NewHanoverCounty />} />
+            <Route path="/counties/franklin-county" element={<FranklinCounty />} />
           </Routes>
         </Box>
         <Footer />
-        <Box
-          sx={{
-            position: 'fixed',
-            bottom: 20,
-            right: 20,
-            zIndex: 1000,
-            backgroundColor: 'white',
-            borderRadius: '50%',
-            boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.1)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 1,
-            p: 1,
-          }}
-        >
-          <ThemeSelector onThemeChange={handleThemeChange} />
-          <FontSelector onFontChange={handleFontChange} />
-        </Box>
       </Box>
     </ThemeProvider>
   );
 }
 
-export default App; 
+export default App;

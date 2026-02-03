@@ -16,10 +16,13 @@ import {
   Container,
   useScrollTrigger,
   Slide,
+  Menu,
+  MenuItem,
 } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import PhoneIcon from '@mui/icons-material/Phone';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 
@@ -163,10 +166,21 @@ const CustomListItemButton = styled(ListItemButton)<{ component?: React.ElementT
 const Navbar: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [countiesAnchorEl, setCountiesAnchorEl] = useState<null | HTMLElement>(null);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const location = useLocation();
   const navigate = useNavigate();
+
+  const countiesOpen = Boolean(countiesAnchorEl);
+
+  const handleCountiesClick = (event: React.MouseEvent<HTMLElement>) => {
+    setCountiesAnchorEl(event.currentTarget);
+  };
+
+  const handleCountiesClose = () => {
+    setCountiesAnchorEl(null);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -195,6 +209,18 @@ const Navbar: React.FC = () => {
     { text: 'About', path: '/about' },
     { text: 'FAQ', path: '/faq' },
     { text: 'Contact', path: '/contact' },
+  ];
+
+  const counties = [
+    { name: 'Wake County', path: '/counties/wake-county' },
+    { name: 'Halifax County', path: '/counties/halifax-county' },
+    { name: 'Granville County', path: '/counties/granville-county' },
+    { name: 'Vance County', path: '/counties/vance-county' },
+    { name: 'Warren County', path: '/counties/warren-county' },
+    { name: 'Durham County', path: '/counties/durham-county' },
+    { name: 'Person County', path: '/counties/person-county' },
+    { name: 'New Hanover County', path: '/counties/new-hanover-county' },
+    { name: 'Franklin County', path: '/counties/franklin-county' },
   ];
 
   const drawer = (
@@ -253,6 +279,39 @@ const Navbar: React.FC = () => {
             </CustomListItemButton>
           </ListItem>
         ))}
+        
+        {/* Counties Served Section */}
+        <ListItem disablePadding sx={{ mb: 0.8 }}>
+          <CustomListItemButton
+            onClick={() => {
+              counties.map((county) => {
+                if (county.name === 'Wake County') {
+                  handleNavigation(county.path);
+                }
+              });
+            }}
+            selected={location.pathname === '/counties/wake-county'}
+          >
+            <ListItemText 
+              primary="Counties Served" 
+              sx={{ 
+                '& .MuiListItemText-primary': {
+                  fontWeight: location.pathname === '/counties/wake-county' ? 600 : 500,
+                  color: location.pathname === '/counties/wake-county' ? 'primary.main' : '#333',
+                  fontSize: '1.05rem',
+                  transition: 'transform 0.2s ease',
+                }
+              }} 
+            />
+            <ChevronRightIcon 
+              sx={{ 
+                color: location.pathname === '/counties/wake-county' ? 'primary.main' : 'rgba(0,0,0,0.3)',
+                transition: 'all 0.2s ease',
+                opacity: location.pathname === '/counties/wake-county' ? 1 : 0.5,
+              }} 
+            />
+          </CustomListItemButton>
+        </ListItem>
       </List>
       
       <Box sx={{ px: 3, mt: 3 }}>
@@ -374,10 +433,10 @@ const Navbar: React.FC = () => {
               <Box sx={{ 
                 display: 'flex', 
                 alignItems: 'center',
-                padding: '0 1rem',
+                padding: '0 0.5rem',
                 flexGrow: 1,
                 justifyContent: 'flex-end',
-                gap: '1.5rem'
+                gap: '0.5rem'
               }}>
                 {menuItems.map((item) => (
                   <NavLink 
@@ -388,6 +447,68 @@ const Navbar: React.FC = () => {
                     {item.text}
                   </NavLink>
                 ))}
+                
+                {/* Counties Served Dropdown */}
+                <Box sx={{ position: 'relative' }}>
+                  <Box
+                    onClick={handleCountiesClick}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      cursor: 'pointer',
+                      color: theme.palette.primary.main,
+                      marginLeft: '0.5rem',
+                      textDecoration: 'none',
+                      padding: '0.5rem 0.8rem',
+                      fontWeight: 500,
+                      fontSize: '0.95rem',
+                      transition: 'all 0.3s ease',
+                      '&:hover': {
+                        backgroundColor: 'transparent',
+                      },
+                    }}
+                  >
+                    Counties Served
+                    <KeyboardArrowDownIcon sx={{ ml: 0.5, fontSize: '1.2rem' }} />
+                  </Box>
+                  
+                  <Menu
+                    anchorEl={countiesAnchorEl}
+                    open={countiesOpen}
+                    onClose={handleCountiesClose}
+                    PaperProps={{
+                      elevation: 3,
+                      sx: {
+                        mt: 1,
+                        minWidth: 180,
+                        borderRadius: '8px',
+                        border: '1px solid rgba(0, 0, 0, 0.1)',
+                      },
+                    }}
+                  >
+                    {counties.map((county) => (
+                      <MenuItem
+                        key={county.name}
+                        onClick={() => {
+                          handleCountiesClose();
+                          navigate(county.path);
+                        }}
+                        sx={{
+                          py: 1,
+                          px: 2,
+                          typography: 'body1',
+                          color: theme.palette.text.primary,
+                          '&:hover': {
+                            backgroundColor: theme.palette.primary.main + '20',
+                          },
+                        }}
+                      >
+                        {county.name}
+                      </MenuItem>
+                    ))}
+                  </Menu>
+                </Box>
+                
                 <Box
                   component="a"
                   href="tel:5055034455"
@@ -396,9 +517,9 @@ const Navbar: React.FC = () => {
                     textDecoration: 'none',
                   }}
                 >
-                  <CallToAction variant="contained" color="primary">
-                    <PhoneIcon sx={{ color: '#FFFFFF', mr: 1 }} />
-                    <Typography variant="body1" component="span">
+                  <CallToAction variant="contained" color="primary" sx={{ minWidth: 'auto', px: 1, py: 0.5 }}>
+                    <PhoneIcon sx={{ color: '#FFFFFF', mr: 0.5, fontSize: '1rem' }} />
+                    <Typography variant="body2" component="span" sx={{ fontSize: '0.85rem' }}>
                       (505) 503-4455
                     </Typography>
                   </CallToAction>

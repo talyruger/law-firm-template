@@ -6,6 +6,8 @@ import PhoneIcon from '@mui/icons-material/Phone';
 import SmsIcon from '@mui/icons-material/Sms';
 import EmailIcon from '@mui/icons-material/Email';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
+import FaxIcon from '@mui/icons-material/Fax';
+import siteContent from '../data/siteContent';
 
 const Footer: React.FC = () => {
   const theme = useTheme();
@@ -161,8 +163,8 @@ const Footer: React.FC = () => {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <PhoneIcon sx={{ color: primaryColor }} />
                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                  <Link href="tel:5055034455" color="inherit" sx={{ textDecoration: 'none', '&:hover': { color: theme.palette.primary.light } }}>
-                    (505) 503-4455
+                  <Link href={`tel:${siteContent.contact.phones[0]}`} color="inherit" sx={{ textDecoration: 'none', '&:hover': { color: theme.palette.primary.light } }}>
+                    {siteContent.contact.phones[0]}
                   </Link>
                   <Typography variant="caption" sx={{ color: '#4B5563' }}>
                     For calls
@@ -172,8 +174,8 @@ const Footer: React.FC = () => {
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <SmsIcon sx={{ color: primaryColor }} />
                 <Box sx={{ display: 'flex', flexDirection: 'column' }}>
-                  <Link href="sms:0000000000" color="inherit" sx={{ textDecoration: 'none', '&:hover': { color: theme.palette.primary.light } }}>
-                    (000) 000-0000
+                  <Link href={`sms:${siteContent.contact.messaging}`} color="inherit" sx={{ textDecoration: 'none', '&:hover': { color: theme.palette.primary.light } }}>
+                    {siteContent.contact.messaging}
                   </Link>
                   <Typography variant="caption" sx={{ color: '#4B5563' }}>
                     For texting
@@ -181,16 +183,45 @@ const Footer: React.FC = () => {
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <EmailIcon sx={{ color: primaryColor }} />
-                <Link href="mailto:info@lawfirm.com" color="inherit" sx={{ textDecoration: 'none', '&:hover': { color: theme.palette.primary.light } }}>
-                  info@lawfirm.com
-                </Link>
+                <FaxIcon sx={{ color: primaryColor }} />
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                  <Typography variant="body2" sx={{ color: '#4B5563' }}>
+                    {siteContent.contact.fax}
+                  </Typography>
+                  <Typography variant="caption" sx={{ color: '#4B5563' }}>
+                    Fax
+                  </Typography>
+                </Box>
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
+                <EmailIcon sx={{ color: primaryColor, mt: 0.5 }} />
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
+                  {siteContent.contact.emails.map((email, index) => (
+                    <Link 
+                      key={index}
+                      href={`mailto:${email}`} 
+                      color="inherit" 
+                      sx={{ 
+                        textDecoration: 'none', 
+                        '&:hover': { color: theme.palette.primary.light },
+                        fontSize: '0.875rem',
+                        lineHeight: 1.2
+                      }}
+                    >
+                      {email}
+                    </Link>
+                  ))}
+                  <Typography variant="caption" sx={{ color: '#4B5563' }}>
+                    Email us
+                  </Typography>
+                </Box>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <LocationOnIcon sx={{ color: primaryColor }} />
                 <Typography variant="body2" sx={{ color: '#4B5563' }}>
-                  123 Main Street<br />
-                  Your City, ST 12345
+                  {siteContent.contact.address.street}<br />
+                  {siteContent.contact.address.suite}<br />
+                  {siteContent.contact.address.city}, {siteContent.contact.address.state} {siteContent.contact.address.zip}
                 </Typography>
               </Box>
             </Box>

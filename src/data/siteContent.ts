@@ -23,8 +23,10 @@ interface ContactInfo {
     state: string;
     zip: string;
   };
-  phone: string;
-  email: string;
+  phones: string[];
+  messaging: string;
+  fax: string;
+  emails: string[];
   hours: {
     weekday: string;
     weekend: string;
@@ -120,39 +122,39 @@ const siteContent: SiteContent = {
   ],
   team: [
     {
-      name: "Attorney Name 1",
-      position: "Managing Partner",
-      bio: "With over 25 years of experience, Attorney Name 1 leads our firm with expertise and dedication.",
-      image: "/images/attorney-headshot-1.svg",
+      name: "Ava Patel",
+      position: "Senior Partner",
+      bio: "With more than 30 years of legal experience, Ava Patel is a local-born and raised attorney who has dedicated her career to serving our community. As a child support attorney for 20 years, she has handled countless cases where she's woken up in the middle of the night to help families in crisis. Ava's deep roots in the community and unwavering commitment to her clients have made her a trusted advocate for families throughout the region. Beyond her legal practice, Ava has served as a scout leader for both baseball and golf, mentoring young people and giving back to the community that has given her so much. Her unique combination of legal expertise and community involvement makes her exceptionally qualified to understand and address the needs of local families.",
+      image: "/images/attorney-diverse-1.jpg",
+      specialties: ["Child Support", "Family Law", "Criminal Defense", "Domestic Relations"],
+      education: [
+        "J.D., University of North Carolina School of Law",
+        "B.A., Political Science, University of North Carolina"
+      ],
+      barAdmissions: [
+        "North Carolina State Bar",
+        "U.S. District Court, Eastern District of North Carolina"
+      ]
+    },
+    {
+      name: "Maya Lee",
+      position: "Associate Attorney",
+      bio: "Maya Lee brings fresh perspectives and innovative solutions to complex legal challenges, with a focus on family law and criminal defense.",
+      image: "/images/attorney-diverse-2.jpg",
       specialties: ["Family Law", "Criminal Defense"],
       education: [
         "J.D., Law School",
         "B.A., University"
       ],
       barAdmissions: [
-        "State Bar",
-        "U.S. Supreme Court"
-      ]
-    },
-    {
-      name: "Attorney Name 2",
-      position: "Senior Associate",
-      bio: "Attorney Name 2 specializes in personal injury cases and has a proven track record of success.",
-      image: "/images/attorney-headshot-2.svg",
-      specialties: ["Personal Injury", "Medical Malpractice"],
-      education: [
-        "J.D., Law School",
-        "B.S., University"
-      ],
-      barAdmissions: [
         "State Bar"
       ]
     },
     {
-      name: "Attorney Name 3",
+      name: "Sophia Martinez",
       position: "Associate Attorney",
-      bio: "Attorney Name 3 brings fresh perspectives and innovative solutions to complex legal challenges.",
-      image: "/images/attorney-headshot-3.svg",
+      bio: "Sophia Martinez specializes in estate planning and probate matters, helping families secure their futures with compassion and expertise.",
+      image: "/images/attorney-diverse-3.jpg",
       specialties: ["Estate Planning", "Probate"],
       education: [
         "J.D., Law School",
@@ -165,17 +167,19 @@ const siteContent: SiteContent = {
   ],
   contact: {
     address: {
-      street: "123 Legal Avenue",
-      suite: "Suite 500",
-      city: "Your City",
-      state: "ST",
-      zip: "12345"
+      street: "201 Court Street",
+      suite: "",
+      city: "Louisburg",
+      state: "NC",
+      zip: "27596"
     },
-    phone: "(505) 503-4455",
-    email: "info@lawfirm.com",
+    phones: ["9194966562"],
+    messaging: "9197279018",
+    fax: "9197291502",
+    emails: ["julie.taglaw@gmail.com", "tagardnerjr@gmail.com"],
     hours: {
-      weekday: "Monday - Friday: 9:00 AM - 5:00 PM",
-      weekend: "Saturday - Sunday: Closed"
+      weekday: "Monday - Thursday: 9:00 AM - 5:00 PM",
+      weekend: "Friday - Sunday: Closed"
     }
   }
 };
